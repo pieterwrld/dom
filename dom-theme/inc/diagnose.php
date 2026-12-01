@@ -155,6 +155,8 @@ function dom_diagnose_voorraad(WP_REST_Request $r) {
         'haken' => [
             'woocommerce_can_reduce_order_stock'    => dom_diag_haken('woocommerce_can_reduce_order_stock'),
             'woocommerce_order_status_processing'   => dom_diag_haken('woocommerce_order_status_processing'),
+            'woocommerce_order_status_completed'    => dom_diag_haken('woocommerce_order_status_completed'),
+            'woocommerce_order_status_cancelled'    => dom_diag_haken('woocommerce_order_status_cancelled'),
             'woocommerce_payment_complete'          => dom_diag_haken('woocommerce_payment_complete'),
             'woocommerce_order_item_quantity'       => dom_diag_haken('woocommerce_order_item_quantity'),
         ],
