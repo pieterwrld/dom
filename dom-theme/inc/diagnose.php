@@ -127,8 +127,23 @@ function dom_diagnose_voorraad(WP_REST_Request $r) {
         ];
     }
 
+    // De regel in het oude thema die de voorraadafhandeling uitzette.
+    $oud_thema = [];
+    $pad = WP_CONTENT_DIR . '/themes/ecomus/functions.php';
+    if (is_readable($pad)) {
+        $regels = file($pad);
+        foreach ($regels as $i => $regel) {
+            if ($i < 70) {
+                $oud_thema[] = ($i + 1) . ': ' . rtrim($regel);
+            }
+        }
+    } else {
+        $oud_thema[] = '(niet leesbaar: ' . $pad . ')';
+    }
+
     return new WP_REST_Response([
         'ok' => true,
+        'ecomus_functions_kop' => $oud_thema,
         'opties' => [
             'woocommerce_manage_stock'        => get_option('woocommerce_manage_stock'),
             'woocommerce_hold_stock_minutes'  => get_option('woocommerce_hold_stock_minutes'),
