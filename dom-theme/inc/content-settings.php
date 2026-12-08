@@ -46,10 +46,10 @@ function dom_setting_image_url($key) {
      * eigen keuze in de Customizer gaat hier altijd voor.
      */
     $defaults = [
-        'header_logo'       => '/2025/03/cropped-Merkkleding-Logo-852-x-210-px-2-removebg-preview.png',
-        'bf_banner_mobile'  => '/2026/11/WhatsApp-Image-2026-11-14-at-19.35.52.jpeg',
-        'bf_banner_desktop' => '/2026/11/ChatGPT-Image.png',
-        'klokjesman_image'  => '/2025/03/Rolex-day-date-40-green-4.jpg',
+        'header_logo'      => '/2025/03/cropped-Merkkleding-Logo-852-x-210-px-2-removebg-preview.png',
+        'hero_video'       => '/2025/03/DOM-VIDEO-BANNER-MOBILE-NEW-1.mp4',
+        'hero_image'       => '/2026/12/dom-hero-poster.webp',
+        'klokjesman_image' => '/2025/03/Rolex-day-date-40-green-4.jpg',
     ];
 
     if (empty($value) && isset($defaults[$key])) {

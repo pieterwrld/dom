@@ -101,7 +101,7 @@ if (!$hero_poster && function_exists('dom_setting_image_url')) {
 <section class="hero<?php echo ($video_url || $hero_poster) ? '' : ' hero--nomedia'; ?>" id="hero">
   <div class="hero-media">
     <?php if ($video_url) : ?>
-      <video class="hv" id="heroVideo" muted loop playsinline preload="none"
+      <video class="hv" id="heroVideo" muted loop playsinline autoplay preload="metadata"
              <?php if ($hero_poster) : ?>poster="<?php echo esc_url($hero_poster); ?>"<?php endif; ?>
              src="<?php echo esc_url($video_url); ?>"></video>
     <?php elseif ($hero_poster) : ?>
