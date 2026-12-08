@@ -127,9 +127,8 @@ function dom_marquee_messages() {
  */
 function dom_marquee_default() {
     return implode("\n", [
-        '!Black Friday deals',
         'Voor 17:00 besteld = morgen in huis',
-        'Gratis verzending vanaf €220',
+        '!Gratis verzending vanaf €220',
         '24/7 klantenservice via WhatsApp',
         'Vanaf €350 gratis mystery shirt',
         '14 dagen gratis retourneren',
@@ -181,7 +180,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
         'sanitize_callback' => 'esc_url_raw',
     ]);
     $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'bf_banner_mobile', [
-        'label'       => __('Black Friday banner (mobiel)', 'dom-theme'),
+        'label'       => __('Hero-banner (mobiel)', 'dom-theme'),
         'description' => __('Staand beeld. Vervangt de hele hero; de banner draagt zijn eigen tekst.', 'dom-theme'),
         'section'     => 'dom_hero',
     ]));
@@ -191,7 +190,7 @@ add_action('customize_register', function (WP_Customize_Manager $wp_customize) {
         'sanitize_callback' => 'esc_url_raw',
     ]);
     $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'bf_banner_desktop', [
-        'label'       => __('Black Friday banner (desktop)', 'dom-theme'),
+        'label'       => __('Hero-banner (desktop)', 'dom-theme'),
         'description' => __('Liggend beeld, vanaf 761px breed.', 'dom-theme'),
         'section'     => 'dom_hero',
     ]));

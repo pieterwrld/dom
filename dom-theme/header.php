@@ -58,16 +58,24 @@
 
 <!-- Slide-in menu -->
 <nav class="menu" id="siteMenu" role="dialog" aria-label="<?php esc_attr_e('Navigatie', 'dom-theme'); ?>">
+    <?php
+    // Promoblok bovenin het menu: hoort bij een lopende actie en gebruikt
+    // dezelfde schakelaar en naam als de actiebalk. Staat die uit, dan opent
+    // het menu gewoon met de navigatie.
+    $dom_menu_actie = dom_c_bool('home.bf.aan', false) ? trim((string) dom_c('home.bf.label', '')) : '';
+    if ($dom_menu_actie !== '') :
+        $dom_hdr_pct = function_exists('dom_max_sale_percentage') ? dom_max_sale_percentage() : 0;
+    ?>
     <div class="menu-bf">
         <div class="mb">
             <div>
-                <b>Black Friday Deals</b>
-                <?php $dom_hdr_pct = function_exists('dom_max_sale_percentage') ? dom_max_sale_percentage() : 0; ?>
+                <b><?php echo esc_html($dom_menu_actie); ?></b>
                 <?php if ($dom_hdr_pct > 0) : ?><span>Tot <?php echo (int) $dom_hdr_pct; ?>% korting op geselecteerde items</span><?php endif; ?>
             </div>
             <a href="<?php echo esc_url(dom_term_url('sale', 'product_cat')); ?>" class="btn btn-ow" style="height:34px;padding:0 14px;font-size:12px">Shop Sale <span class="arw">&rarr;</span></a>
         </div>
     </div>
+    <?php endif; ?>
 
     <div class="menu-h">
         <span class="lbl">Menu</span>

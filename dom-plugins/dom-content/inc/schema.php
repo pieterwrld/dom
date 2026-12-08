@@ -43,16 +43,16 @@ function dom_content_schema() {
 
                 'hero' => [
                     'titel'  => 'Hero',
-                    'uitleg' => 'Staat er een Black Friday-banner, dan is dát de hero en wordt de video eronder niet gebruikt. Laat beide banners leeg om terug te vallen op de video-hero.',
+                    'uitleg' => 'Staat er een bannerbeeld, dan is dát de hero en wordt de video eronder niet gebruikt. Laat beide banners leeg om terug te vallen op de video-hero.',
                     'velden' => [
                         'banner_mobile' => [
                             'type'  => 'image',
-                            'label' => 'Black Friday-banner (mobiel)',
+                            'label' => 'Hero-banner (mobiel)',
                             'help'  => 'Staand beeld. De banner draagt zijn eigen tekst, er komt geen kop overheen.',
                         ],
                         'banner_desktop' => [
                             'type'  => 'image',
-                            'label' => 'Black Friday-banner (desktop)',
+                            'label' => 'Hero-banner (desktop)',
                             'help'  => 'Liggend beeld, wordt getoond vanaf 761px breed.',
                         ],
                         'cta' => [
@@ -90,18 +90,19 @@ function dom_content_schema() {
                 ],
 
                 'bf' => [
-                    'titel'  => 'Black Friday-balk',
-                    'uitleg' => 'De zwarte balk met de aftelklok onder de header.',
+                    'titel'  => 'Actiebalk',
+                    'uitleg' => 'De zwarte balk met de aftelklok onder de header. Verschijnt alleen als de schakelaar aan staat, er een naam is ingevuld en de einddatum nog niet voorbij is. Loopt de klok af, dan verdwijnt de balk vanzelf.',
                     'velden' => [
                         'aan' => [
                             'type'    => 'toggle',
                             'label'   => 'Balk tonen',
-                            'default' => true,
+                            'default' => false,
                         ],
                         'label' => [
                             'type'    => 'text',
-                            'label'   => 'Tekst links',
-                            'default' => 'BLACK FRIDAY',
+                            'label'   => 'Naam van de actie',
+                            'help'    => 'Bijvoorbeeld SALE of WINTERDEALS. Leeg laten = geen balk.',
+                            'default' => '',
                         ],
                         'claim' => [
                             'type'    => 'text',
@@ -111,7 +112,8 @@ function dom_content_schema() {
                         'einde' => [
                             'type'    => 'datetime',
                             'label'   => 'Afteller loopt tot',
-                            'default' => '2026-11-27T23:59:59',
+                            'help'    => 'Leeg laten of een datum in het verleden = geen balk.',
+                            'default' => '',
                         ],
                         'knop' => [
                             'type'    => 'text',
@@ -135,9 +137,8 @@ function dom_content_schema() {
                                 'uitgelicht'=> ['type' => 'toggle', 'label' => 'Rood uitlichten'],
                             ],
                             'default' => [
-                                ['tekst' => 'Black Friday deals', 'uitgelicht' => true],
                                 ['tekst' => 'Voor 17:00 besteld = morgen in huis', 'uitgelicht' => false],
-                                ['tekst' => 'Gratis verzending vanaf €220', 'uitgelicht' => false],
+                                ['tekst' => 'Gratis verzending vanaf €220', 'uitgelicht' => true],
                                 ['tekst' => '24/7 klantenservice via WhatsApp', 'uitgelicht' => false],
                                 ['tekst' => 'Vanaf €350 gratis mystery shirt', 'uitgelicht' => false],
                                 ['tekst' => '14 dagen gratis retourneren', 'uitgelicht' => false],
@@ -326,9 +327,9 @@ function dom_content_schema() {
             'uitleg' => 'Per categorie de foto in het raster, het plaatje in het menu en de banner bovenaan de categoriepagina.',
         ],
 
-        /* ─────────────── BLACK FRIDAY ─────────────── */
+        /* ─────────────── KORTINGSACTIE ─────────────── */
         'blackfriday' => [
-            'titel'  => 'Black Friday',
+            'titel'  => 'Kortingsactie',
             'icoon'  => 'dashicons-tickets-alt',
             'soort'  => 'black-friday',
             'uitleg' => 'De actie met één knop aan en uit. Aanzetten geeft elk product in de categorieën hieronder een echte aanbiedingsprijs; de normale prijs blijft als vergelijkingsprijs staan en wordt doorgestreept getoond.',

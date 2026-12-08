@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Hero.
  *
- * Staat er een Black Friday-banner, dan is dat de hero: de banner draagt
+ * Staat er een bannerbeeld, dan is dat de hero: de banner draagt
  * zijn eigen tekst, dus er komt geen kop of badge overheen. Alleen een knop,
  * onderin gecentreerd op een donkere verloopband zodat hij leesbaar blijft
  * waar de banner ook licht is.
@@ -55,7 +55,7 @@ if ($banner_m || $banner_d) :
         <source media="(min-width:761px)" srcset="<?php echo esc_url($banner_d); ?>">
       <?php endif; ?>
       <img src="<?php echo esc_url($primary); ?>"
-           alt="<?php esc_attr_e('Black Friday bij De Outfitman', 'dom-theme'); ?>"
+           alt="<?php echo esc_attr(get_bloginfo('name')); ?>"
            loading="eager" fetchpriority="high" decoding="async">
     </picture>
     <span class="hero-banner__cta">

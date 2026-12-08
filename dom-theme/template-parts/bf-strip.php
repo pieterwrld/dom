@@ -1,20 +1,34 @@
 <?php
 /**
- * Black Friday-balk met aftelklok.
+ * Actiebalk met aftelklok.
  *
- * Tekst, einddatum en of de balk überhaupt verschijnt staan in het
- * beheerscherm onder De Outfitman > Homepage.
+ * Staat uit zolang er geen actie loopt. Tekst, einddatum en de schakelaar
+ * staan in het beheerscherm onder De Outfitman > Homepage.
+ *
+ * Drie voorwaarden, want een balk die "nog 0 dagen" aftelt is erger dan geen
+ * balk: de schakelaar moet aan staan, er moet een naam ingevuld zijn, en de
+ * einddatum moet in de toekomst liggen. Loopt de klok af, dan verdwijnt de
+ * balk vanzelf zonder dat er iemand aan te pas komt.
  */
 
 defined('ABSPATH') || exit;
 
-if (!dom_c_bool('home.bf.aan', true)) {
+if (!dom_c_bool('home.bf.aan', false)) {
 	return;
 }
 
-$dom_bf_label = dom_c('home.bf.label', 'BLACK FRIDAY');
-$dom_bf_einde = dom_c('home.bf.einde', '2026-11-27T23:59:59');
+$dom_bf_label = trim((string) dom_c('home.bf.label', ''));
+$dom_bf_einde = trim((string) dom_c('home.bf.einde', ''));
 $dom_bf_knop  = dom_c('home.bf.knop', 'SHOP NU');
+
+if ($dom_bf_label === '' || $dom_bf_einde === '') {
+	return;
+}
+
+$dom_bf_tijd = strtotime($dom_bf_einde);
+if (!$dom_bf_tijd || $dom_bf_tijd <= current_time('timestamp')) {
+	return;
+}
 
 /**
  * De korting die hier staat moet kloppen met de prijzen in de winkel. Een vast

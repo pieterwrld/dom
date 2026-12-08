@@ -1,6 +1,6 @@
 <?php
 /**
- * Product card in shop loop — Black Friday Chrome
+ * Product card in shop loop
  *
  * @package DomTheme
  */

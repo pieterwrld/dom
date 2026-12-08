@@ -28,7 +28,6 @@
    collectiepagina. Dit plaatst hem alleen over de foto. */
 .gal-bf{position:absolute;top:10px;left:10px;z-index:4}
 .gal-bf .pb{height:26px;padding:0 11px;font-size:12px}
-.gal-bf .pb-bf i{font-size:9.5px}
 /* min-width:0 is hier nodig: een rij met overflow:auto krijgt standaard een
    minimumbreedte gelijk aan al zijn knoppen samen. Acht miniaturen maakten de
    kolom 506px breed op een scherm van 390px, waardoor de hele productpagina
@@ -60,12 +59,6 @@
   align-self:center}
 
 /* BF deal timer */
-.pdeal{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;
-  background:var(--bf-tint);border-left:3px solid var(--bf);font-size:12.5px;font-weight:500;
-  flex-wrap:wrap}
-.pdeal b{font-family:var(--disp);font-size:14px;font-weight:800;text-transform:uppercase;
-  letter-spacing:.05em;color:var(--bf)}
-.pdeal .t{font-family:var(--mono);font-weight:700;margin-left:auto;color:var(--bf)}
 
 .stock{display:flex;align-items:center;gap:9px;padding:14px 0 0;font-size:13px;font-weight:600}
 .stock .sd{width:7px;height:7px;border-radius:50%;background:var(--bf);position:relative;flex:0 0 auto}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Single Product Page — Black Friday Chrome
+ * Single Product Page
  * Fixed order from HANDOVER.md (niet wijzigen)
  *
  * @package DomTheme
@@ -222,14 +222,6 @@ while (have_posts()) : the_post();
             <span class="now"><?php echo wp_kses_post($product->get_price_html()); ?></span>
           <?php endif; ?>
         </div>
-
-        <!-- BF deal timer (sale only) -->
-        <?php if ($on_sale) : ?>
-          <div class="pdeal">
-            <b>Black Friday</b><span>Deze prijs geldt nog</span>
-            <span class="t" id="pdT">00d 00:00:00</span>
-          </div>
-        <?php endif; ?>
 
         <!-- 4. STOCK URGENCY -->
         <div class="stock" id="stock">

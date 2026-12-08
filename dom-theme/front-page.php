@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage — De Outfitman (Black Friday Chrome)
+ * Homepage — De Outfitman
  *
  * @package DomTheme
  */

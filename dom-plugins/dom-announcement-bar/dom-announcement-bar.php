@@ -115,7 +115,7 @@ class DOM_Announcement_Bar {
 
     private function get_defaults() {
         return [
-            ['text' => 'BLACK FRIDAY — Tot 50% korting op alles', 'link' => '/shop/', 'active' => true],
+            ['text' => 'Gratis verzending vanaf €220', 'link' => '/shop/', 'active' => true],
             ['text' => 'Gratis verzending vanaf €220', 'link' => '', 'active' => true],
             ['text' => '14 dagen gratis retourneren', 'link' => '', 'active' => true],
             ['text' => '100% originele merkkleding', 'link' => '', 'active' => true],

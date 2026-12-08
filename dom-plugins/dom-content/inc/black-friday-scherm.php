@@ -1,6 +1,6 @@
 <?php
 /**
- * Het Black Friday-scherm: één knop aan, één knop uit.
+ * Het scherm voor de kortingsactie: één knop aan, één knop uit.
  *
  * Het afprijzen gebeurt in porties, anders loopt een winkel van een paar
  * honderd producten tegen de tijdslimiet van de server aan. De voortgangsbalk

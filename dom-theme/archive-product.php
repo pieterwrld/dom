@@ -1,6 +1,6 @@
 <?php
 /**
- * Shop / Product Archive — Black Friday Chrome
+ * Shop / Product Archive
  *
  * @package DomTheme
  */

@@ -1,6 +1,6 @@
 /**
- * De Outfitman — Product Page JS (Black Friday Chrome)
- * Gallery, swipe, lightbox, size/stock, accordion, delivery, BF timer
+ * De Outfitman — Product Page JS
+ * Gallery, swipe, lightbox, size/stock, accordion, delivery
  */
 (function(){
 'use strict';
@@ -205,21 +205,6 @@ $$('[data-open]').forEach(function(a){
     ai.scrollIntoView({behavior:'smooth', block:'center'});
   });
 });
-
-/* ======================= BF DEAL COUNTDOWN ======================= */
-(function(){
-  var el = $('#pdT'); if(!el) return;
-  var end = new Date(2026, 10, 27, 23, 59, 59);
-  function p(n){ return String(n).padStart(2, '0'); }
-  (function t(){
-    var ms = Math.max(0, end - new Date());
-    el.textContent = Math.floor(ms / 864e5) + 'd ' +
-      p(Math.floor(ms / 36e5) % 24) + ':' +
-      p(Math.floor(ms / 6e4) % 60) + ':' +
-      p(Math.floor(ms / 1e3) % 60);
-    if(ms > 0) setTimeout(t, 1000);
-  })();
-})();
 
 /* ======================= DELIVERY DAY ======================= */
 (function(){
