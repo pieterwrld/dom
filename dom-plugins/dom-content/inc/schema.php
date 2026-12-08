@@ -78,7 +78,7 @@ function dom_content_schema() {
                         'titel_1' => [
                             'type'    => 'text',
                             'label'   => 'Kop, eerste regel',
-                            'default' => 'Nr. 1 in merkkleding',
+                            'default' => 'Nr. 1 in stijl',
                             'help'    => 'Alleen zichtbaar op de video-hero.',
                         ],
                         'titel_2' => [
