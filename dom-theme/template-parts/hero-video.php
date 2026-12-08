@@ -112,8 +112,8 @@ if (!$hero_poster && function_exists('dom_setting_image_url')) {
 
   <div class="wrap hero-in">
     <h1 class="d1 split">
-      <span class="l1"><?php echo esc_html(dom_c('home.hero.titel_1', __('Nr. 1 in merkkleding', 'dom-theme'))); ?></span>
-      <span class="l2"><?php echo esc_html(dom_c('home.hero.titel_2', __('Voor elke man', 'dom-theme'))); ?></span>
+      <span class="l1"><?php echo esc_html(dom_c('home.hero.titel_1', __('Nr. 1 in stijl', 'dom-theme'))); ?></span>
+      <span class="l2 silver"><?php echo esc_html(dom_c('home.hero.titel_2', __('Voor elke man', 'dom-theme'))); ?></span>
     </h1>
     <div class="hero-cta" data-rv="up" style="--d:520ms">
       <a href="<?php echo esc_url($cta_link); ?>" class="btn btn-bf"><?php echo esc_html($cta_tekst); ?> <span class="arw">&rarr;</span></a>

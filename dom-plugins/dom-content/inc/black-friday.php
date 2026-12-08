@@ -96,6 +96,45 @@ function dom_bf_product_ids($alleen_slug = '') {
 }
 
 /**
+ * De producten in een of meer categorieen, ongeacht of die korting krijgen.
+ *
+ * Gebruikt om bij het terugdraaien categorieen over te slaan die in de
+ * aanbieding moeten blijven. Een product kan namelijk in twee categorieen
+ * zitten: een shirt dat ook onder sweaters/hoodies hangt mag zijn korting
+ * niet kwijtraken omdat de t-shirts teruggaan naar de normale prijs.
+ *
+ * @param string[] $slugs
+ * @return int[]
+ */
+function dom_bf_ids_in_categorieen(array $slugs) {
+    $slugs = array_values(array_filter(array_map('sanitize_title', $slugs)));
+    if (!$slugs) {
+        return [];
+    }
+
+    static $cache = [];
+    $sleutel = implode('|', $slugs);
+    if (isset($cache[$sleutel])) {
+        return $cache[$sleutel];
+    }
+
+    $cache[$sleutel] = get_posts([
+        'post_type'      => 'product',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        'no_found_rows'  => true,
+        'tax_query'      => [[
+            'taxonomy' => 'product_cat',
+            'field'    => 'slug',
+            'terms'    => $slugs,
+        ]],
+    ]);
+
+    return $cache[$sleutel];
+}
+
+/**
  * Welke korting hoort bij dit product?
  *
  * @return array{pct:int,reden:string,slugs:array}
@@ -271,15 +310,23 @@ function dom_bf_toepassen($offset, $limit, $alleen_slug = '') {
  *  Uitzetten
  * =================================================================== */
 
-function dom_bf_terugdraaien($offset, $limit, $alleen_slug = '') {
+function dom_bf_terugdraaien($offset, $limit, $alleen_slug = '', array $behoud_slugs = []) {
     $ids = array_slice(dom_bf_product_ids($alleen_slug), $offset, $limit);
     $sale_term = get_term_by('slug', 'sale', 'product_cat');
+    $behouden = $behoud_slugs ? array_flip(dom_bf_ids_in_categorieen($behoud_slugs)) : [];
 
     $t = dom_bf_lege_telling();
 
     foreach ($ids as $id) {
         $product = wc_get_product($id);
         if (!$product) {
+            continue;
+        }
+
+        // Hangt dit product ook in een categorie die in de aanbieding blijft,
+        // dan blijft de prijs staan.
+        if (isset($behouden[$id])) {
+            $t['overgeslagen']++;
             continue;
         }
 
@@ -467,6 +514,8 @@ add_action('rest_api_init', function () {
             'limit'  => ['type' => 'integer', 'default' => 25],
             // Leeg = alle kortingscategorieen; anders alleen deze slug.
             'categorie' => ['type' => 'string', 'default' => ''],
+            // Bij 'uit': categorieen die in de aanbieding blijven, kommagescheiden.
+            'behoud'    => ['type' => 'string', 'default' => ''],
         ],
     ]);
 });
@@ -482,6 +531,10 @@ function dom_bf_rest(WP_REST_Request $request) {
     $offset = max(0, (int) $request->get_param('offset'));
     $limit  = min(100, max(1, (int) $request->get_param('limit')));
     $alleen = sanitize_title((string) $request->get_param('categorie'));
+    $behoud = array_values(array_filter(array_map(
+        'sanitize_title',
+        explode(',', (string) $request->get_param('behoud'))
+    )));
     $totaal = count(dom_bf_product_ids($alleen));
 
     if ($alleen !== '' && $totaal === 0) {
@@ -502,7 +555,7 @@ function dom_bf_rest(WP_REST_Request $request) {
             $t = dom_bf_toepassen($offset, $limit, $alleen);
             break;
         case 'uit':
-            $t = dom_bf_terugdraaien($offset, $limit, $alleen);
+            $t = dom_bf_terugdraaien($offset, $limit, $alleen, $behoud);
             break;
         default:
             return new WP_REST_Response(['ok' => false, 'fout' => 'onbekende actie'], 400);
@@ -515,7 +568,7 @@ function dom_bf_rest(WP_REST_Request $request) {
     if ($klaar && $alleen === '' && $actie === 'aan') {
         update_option(DOM_BF_ACTIEF, '1');
     }
-    if ($klaar && $alleen === '' && $actie === 'uit') {
+    if ($klaar && $alleen === '' && $actie === 'uit' && !$behoud) {
         update_option(DOM_BF_ACTIEF, '');
     }
 

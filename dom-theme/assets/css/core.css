@@ -259,8 +259,10 @@ input,select{font:inherit}
 .hero-media{position:absolute;inset:0;z-index:0}
 .hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   object-position:50% 32%}
+/* Donkere sluier over de video: het beeld blijft rijk en de tekst eronder
+   leest zonder dat de hele hero wit wordt gewassen. */
 .hero-media::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(to top,#fff 0%,rgba(255,255,255,.9) 24%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.2) 100%)}
+  background:linear-gradient(to top,rgba(6,6,6,.94) 0%,rgba(6,6,6,.78) 26%,rgba(6,6,6,.46) 56%,rgba(6,6,6,.24) 100%)}
 .hero-gl{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero-gl canvas{width:100%;height:100%;display:block}
 .hero-in{position:relative;z-index:3;width:100%;padding-bottom:clamp(24px,3.6vw,54px);
@@ -280,9 +282,16 @@ input,select{font:inherit}
 @media(max-width:560px){.hero-ban{width:100%}.hero-ban .l,.hero-ban .r{flex:1;justify-content:center}
   .hero-ban .l b,.hero-ban .r span{font-size:12px}}
 .hero h1{margin-bottom:clamp(14px,2vw,24px)}
-.hero h1 .l1{display:block;color:rgba(10,10,10,.22)}
+/* Bovenste regel vol en duidelijk, onderste regel in zilver dat meeschuift. */
+.hero h1 .l1{display:block;color:#fff}
 .hero h1 .l2{display:block}
 .hero h1 .acc{color:var(--bf)}
+
+/* De hero staat nu op donker, dus alles eronder gaat mee naar licht. */
+.hero .hero-trust{border-top-color:rgba(255,255,255,.22)}
+.hero .ht svg{stroke:#fff}
+.hero .ht b{color:#fff}
+.hero .ht span{color:rgba(255,255,255,.72)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hero-trust{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);margin-top:clamp(20px,3vw,38px);
   flex-wrap:wrap;padding-top:clamp(14px,2vw,20px);border-top:1px solid rgba(10,10,10,.1)}
